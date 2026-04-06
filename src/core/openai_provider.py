@@ -32,6 +32,10 @@ class OpenAIProvider(LLMProvider):
             "total_tokens": response.usage.total_tokens
         }
 
+        # Track telemetry
+        from src.telemetry.metrics import tracker
+        tracker.track_request("openai", self.model_name, usage, latency_ms)
+
         return {
             "content": content,
             "usage": usage,
